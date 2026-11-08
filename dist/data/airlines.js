@@ -17,6 +17,7 @@ export const airlines = {
       sports: ['Spor ekipmanları', 'https://www.turkishairlines.com/tr-tr/bilgi-edin/spor-ekipmanlari/']
     },
     rules: {
+      checkinTiming: '24 saat–90 dakika önce', assistanceTiming: 'En az 48 saat önce', mealTiming: 'En geç 24 saat önce',
       onlineCheckin: 'Kalkıştan 24 saat önce açılır, 90 dakika önce kapanır. Havalimanının online check-in hizmetini kontrol et.',
       domesticArrivalHours: 2, internationalArrivalHours: 3,
       cabinEconomy: '1 adet, en fazla 8 kg; 55 × 40 × 23 cm.',
@@ -26,6 +27,28 @@ export const airlines = {
       assistance: 'Tekerlekli sandalye talebini en az 48 saat önce ilet ve rezervasyonda onaylandığını kontrol et. Kendi cihazın varsa batarya ve kabul koşullarını da doğrula.',
       meal: 'Özel yemek talebini en geç 24 saat önce ilet ve uçuşuna işlendiğini kontrol et.',
       powerbank: 'Yalnız kabinde: kişi başı en fazla 2 adet; lityum iyon en fazla 100 Wh, lityum metal içeriği en fazla 2 g. Kısa devreye karşı koru; koltuk altında veya koltuk cebinde tut. Baş üstü dolabına koyma. Uçuş boyunca şarj etme veya cihaz şarj etmek için kullanma.'
+    }
+  },
+  LH: {
+    name: 'Lufthansa', shortName: 'Lufthansa', verifiedAt: '2026-11-08',
+    scopeNote: 'Yalnız Lufthansa tarafından işletilen uçuşlar. Kabin adedi paket ve menzil beyanına bağlıdır; karma/aktarmalı kabin hakkı ayrıca teyit edilir.',
+    packages: ['Economy Basic (kısa/orta menzil)', 'Economy Light (kısa/orta menzil)', 'Economy Comfort (kısa/orta menzil)', 'Economy Comfort Green (kısa/orta menzil)', 'Economy Flex (kısa/orta menzil)', 'Economy (uzun menzil)', 'Business Comfort (kısa/orta menzil)', 'Business Comfort Green (kısa/orta menzil)', 'Business Flex (kısa/orta menzil)', 'Business (uzun menzil)', 'Bilmiyorum'],
+    sources: {
+      baggage: ['Kayıtlı bagaj ve aktarma koşulları', 'https://www.lufthansa.com/gr/en/prepare-for-your-trip/baggage/free-baggage'],
+      transfer: ['Bagaj aktarımı ve istisnalar', 'https://www.lufthansa.com/gr/en/prepare-for-your-trip/baggage/free-baggage'],
+      cabin: ['Kabin bagajı', 'https://www.lufthansa.com/gb/en/carry-on-baggage'],
+      checkin: ['Online check-in', 'https://www.lufthansa.com/gb/en/online-check-in'],
+      assistance: ['Yardım talebi', 'https://www.lufthansa.com/bh/en/special-needs'],
+      meal: ['Özel yemekler', 'https://www.lufthansa.com/by/en/special-meals']
+    },
+    rules: {
+      baggageDimensions: 'Standart kayıtlı valiz için üç kenar toplamı 158 cm. Daha büyük/ağır bagajın ek ücret ve kabul koşullarını teyit et. Ücretsiz parça/ağırlık hakkı yalnız biletindeki beyandır; bu ölçüden kg hakkı çıkarılmaz.',
+      onlineCheckin: 'Online check-in kalkıştan 30 saat önce başlayabilir. Kalkış istasyonunda kullanılabilirliğini, kontuar/bagaj teslim ve kapı son saatlerini ayrıca kontrol et; burada kesin kapanış saati hesaplanmaz.',
+      checkinTiming: '30 saat önce açılışı kontrol et',
+      assistance: 'Hareket desteği ihtiyacını en az 48 saat önce bildir ve rezervasyondaki onayı kontrol et. Daha kısa sürede en iyi desteğin sağlanması garanti edilmez; cihaz/batarya kabulünü ayrıca doğrula.',
+      assistanceTiming: 'En az 48 saat önce',
+      meal: 'Özel yemek sunulan uçuşlarda talebini en geç 24 saat önce ilet; uygun sınıfta onaylı rezervasyon gerekir. Hizmet genellikle Economy için 185 dakikayı, Business için 60 dakikayı aşan uçuşlarda sunulur. Uygulama süre/uygunluk hesaplamaz; uçuşundaki seçeneği ve güncel sipariş kanalını doğrula.',
+      mealTiming: 'Sunuluyorsa en geç 24 saat önce'
     }
   },
   OTHER: {

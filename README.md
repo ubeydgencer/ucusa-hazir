@@ -1,6 +1,6 @@
 # Uçuşa Hazır
 
-**Rotanı, biletini ve ihtiyaçlarını kişisel bir uçuş hazırlık listesine dönüştüren açık kaynak yolcu asistanı.** THY ile başlar; havayolu kuralları ayrı bir veri katmanında tutulur.
+**Rotanı, biletini ve ihtiyaçlarını kişisel bir uçuş hazırlık listesine dönüştüren açık kaynak yolcu asistanı.** THY ve sınırlı, kaynaklı Lufthansa desteği içerir; havayolu kuralları ayrı bir veri katmanında tutulur.
 
 [Önizleme](https://ucusa-hazir.mubeyd.chatgpt.site/) · [Kaynak kod](https://github.com/ubeydgencer/ucusa-hazir)
 
@@ -20,7 +20,7 @@ Sites önizlemesi proje sahibine özeldir. Kaynak kod herkese açıktır; statik
 - Tarayıcıda kayıt; bilgiler veya kaynaklı kural değişince yalnız ilgili yolculuğun onayları yeniden açılır.
 - Mevcut kaydı değiştirmeden deneyebileceğiniz örnek yolculuk.
 
-THY tarafından gerçekleştirilen etaplar için tarihli resmi kaynaklar ve doğrulanmış kurallar kullanılır. “Diğer havayolu” veya karma operatör seçiminde genel hazırlık listesi oluşturulur; THY'nin sayısal kuralları uygulanmaz.
+THY ve Lufthansa tarafından gerçekleştirilen etaplar için tarihli resmi kaynaklar ve kapsamı açık kurallar kullanılır. [Lufthansa kapsamı ve istisnaları](docs/lufthansa-provider.md): paket/menzil beyanı ve ABD çıkışı kabin kuralını etkiler; belirsiz durumda teyit adımı gösterilir. “Diğer havayolu” veya karma operatör seçiminde genel hazırlık listesi oluşturulur; THY'nin sayısal kuralları uygulanmaz.
 
 ## Çalıştırma
 
@@ -72,7 +72,7 @@ Yazdırma ve Markdown indirme yalnız seçili listeyi içerir. Silinen kayıt ye
 
 ## Kaynaklar ve yeni havayolu
 
-Kuralların son kontrolü **10 Ekim 2026**. Kaynaklar `dist/data/airlines.js` içinde her konu için doğrudan resmi URL ve tarih ile tutulur:
+Kaynak kontrolü: **THY 10 Ekim 2026**, **Lufthansa 8 Kasım 2026**. LH kaynakları ve sınırlı kapsam [ayrı inceleme kaydında](docs/lufthansa-provider.md) tutulur. Kaynaklar `dist/data/airlines.js` içinde her konu için doğrudan resmi URL ve tarih ile tutulur:
 
 - [THY kayıtlı bagaj](https://www.turkishairlines.com/tr-tr/bilgi-edin/ucak-alti-bagaj/)
 - [THY kabin bagajı](https://www.turkishairlines.com/tr-us/bilgi-edin/kabin-bagaji/)
@@ -102,4 +102,4 @@ Uçak ikonu [Bootstrap Icons — airplane-fill](https://icons.getbootstrap.com/i
 
 ### English
 
-Uçuşa Hazır is an open source passenger preparation assistant, starting with Turkish Airlines. It builds a personal checklist from a route, ticket-declared baggage allowance and travel needs. The interface is Turkish. It runs entirely in the browser without accounts or dependencies. Other and mixed operating carriers receive a generic checklist until their own rules are verified. It does not determine visa eligibility, flight acceptance or connection feasibility. Contributions with official airline sources and scoped tests are welcome.
+Uçuşa Hazır is an open source passenger preparation assistant, with Turkish Airlines and scoped Lufthansa support. It builds a personal checklist from a route, ticket-declared baggage allowance and travel needs. The interface is Turkish. It runs entirely in the browser without accounts or dependencies. Other and mixed operating carriers receive a generic checklist until their own rules are verified. It does not determine visa eligibility, flight acceptance or connection feasibility. Contributions with official airline sources and scoped tests are welcome.

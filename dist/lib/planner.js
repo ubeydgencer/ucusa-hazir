@@ -1,5 +1,6 @@
 import { airports } from '../data/airports.js';
 import { airlines } from '../data/airlines.js';
+import { cabinRule } from './provider-rules.js';
 
 const enumValue = (value, values, name) => {
   if (!values.includes(value)) throw new Error(`${name} seçimini kontrol et.`);
@@ -59,7 +60,7 @@ export function normalizeTrip(raw) {
 export function buildPlan(raw) {
   const trip = normalizeTrip(raw);
   const adapter = airlines[trip.airline];
-  const specific = trip.airline !== 'OTHER' && !trip.mixedOperator;
+  const specific = Boolean(adapter.verifiedAt) && !trip.mixedOperator;
   const items = [];
   const add = (id, category, title, detail, timing, sourceKey, important = false) => {
     const source = specific && adapter.sources[sourceKey] ? { title: adapter.sources[sourceKey][0], url: adapter.sources[sourceKey][1], verifiedAt: adapter.verifiedAt } : null;
@@ -78,10 +79,10 @@ export function buildPlan(raw) {
   const overPiece = trip.baggageType === 'piece' && ((trip.plannedWeight !== null && trip.plannedWeight > trip.perPiece) || (trip.plannedPieces !== null && trip.plannedPieces > trip.pieces));
   const noRight = trip.baggageType === 'none' && trip.plannedWeight > 0;
   if (overweight || overPiece || noRight) add('baggage-extra', 'Bagaj', 'Bagajın girdiğin ücretsiz hakkı aşıyor', 'Fazla ağırlık/parça veya kayıtlı bagaj satın alma koşullarını kontrol et. Ücret ve kabul sınırları uçuşa göre değişir; bu uygulama ücret hesaplamaz.', 'Havalimanına gitmeden', 'baggage', true);
-  if (trip.baggageType !== 'none' || trip.plannedWeight > 0) add('weigh', 'Bagaj', 'Valizini tart ve ölç', specific ? adapter.rules.baggageDimensions : 'Her parça için ölçü ve ağırlık limitlerini uçuşu gerçekleştiren havayolundan kontrol et. Toplam kg hakkı, tek valiz kabul sınırıyla aynı değildir.', 'Valiz hazırlarken', 'baggage');
-  add('cabin', 'Bagaj', 'Kabin çantanı ve kişisel eşyanı kontrol et', specific ? `${trip.cabin === 'business' ? adapter.rules.cabinBusiness : adapter.rules.cabinEconomy} ${adapter.rules.personalItem}` : 'Kabin çantası ve kişisel eşyanın adet, ölçü ve ağırlık sınırlarını her taşıyıcı için ayrı kontrol et.', 'Valiz hazırlarken', 'cabin');
+  if (trip.baggageType !== 'none' || trip.plannedWeight > 0) add('weigh', 'Bagaj', 'Valizini tart ve ölç', specific && adapter.rules.baggageDimensions ? adapter.rules.baggageDimensions : 'Her parça için ölçü ve ağırlık limitlerini uçuşu gerçekleştiren havayolundan kontrol et. Toplam kg hakkı, tek valiz kabul sınırıyla aynı değildir.', 'Valiz hazırlarken', 'baggage');
+  add('cabin', 'Bagaj', 'Kabin çantanı ve kişisel eşyanı kontrol et', specific ? cabinRule(trip, adapter) : 'Kabin çantası ve kişisel eşyanın adet, ölçü ve ağırlık sınırlarını her taşıyıcı için ayrı kontrol et.', 'Valiz hazırlarken', 'cabin');
   add('liquids', 'Bagaj', 'Sıvılarını ve kısıtlı eşyalarını kontrol et', 'Kabin sıvıları, kesici eşyalar, bataryalar ve diğer kısıtlı eşyalar için resmi listeyi incele. Havalimanı güvenlik kurallarını da kontrol et.', 'Valiz hazırlarken', 'restrictions');
-  if (trip.needs.powerbank) add('powerbank', 'Bagaj', 'Powerbank’ini taşıma koşullarına göre yerleştir', specific ? adapter.rules.powerbank : 'Kapasite (Wh), adet, kısa devre koruması, taşınacağı yer ve uçuşta kullanım koşullarını havayolundan doğrula.', 'Valiz hazırlarken', 'restrictions', true);
+  if (trip.needs.powerbank) add('powerbank', 'Bagaj', 'Powerbank’ini taşıma koşullarına göre yerleştir', specific && adapter.rules.powerbank ? adapter.rules.powerbank : 'Kapasite (Wh), adet, kısa devre koruması, taşınacağı yer ve uçuşta kullanım koşullarını havayolundan doğrula.', 'Valiz hazırlarken', 'restrictions', true);
 
   if (trip.hasConnection) {
     add('transfer-gates', 'Aktarma', 'Aktarma terminalini ve devam uçuşunu kontrol et', `${trip.via} aktarmasında terminal/kapı ve devam biniş kartını kontrol et. Aktarma süresinin yeterliliğini havayoluna teyit ettir; süreye bakarak uygunluk kararı verilmez.`, 'Seyahatten önce', 'transfer');
@@ -90,13 +91,13 @@ export function buildPlan(raw) {
   }
   if (trip.needs.child) add('child', 'İhtiyaçlar', 'Çocuk / bebek için belgeleri ve hizmetleri kontrol et', 'Her yolcunun seyahat belgesini, gerekiyorsa izin/muvafakatı ve refakat koşullarını kontrol et. Puset teslim yerini, bebek bagaj hakkını ve gerekli hizmet rezervasyonlarını teyit et.', 'Seyahatten önce', 'child', true);
   if (trip.needs.pet) add('pet', 'İhtiyaçlar', 'Evcil hayvan taşıma onayını al', 'Tür/ırk, taşıma çantası, uçak kontenjanı ve varış/transit ülkesinin belgelerini kontrol et. Havayolunun rezervasyon onayını al; çanta ölçüsünün uygun olması tek başına kabul sağlamaz.', 'Rezervasyon sırasında', 'pet', true);
-  if (trip.needs.assistance) add('assistance', 'İhtiyaçlar', 'Havalimanı yardımını talep et ve onayını kontrol et', specific ? adapter.rules.assistance : 'İhtiyacını her uçuşu gerçekleştiren havayoluna ilet; talep süresini ve onayını kontrol et. Kendi hareket cihazın varsa batarya/kabul koşullarını da doğrula.', specific ? 'En az 48 saat önce' : 'Seyahatten önce', 'assistance', true);
-  if (trip.needs.meal) add('meal', 'İhtiyaçlar', 'Özel yemek talebini kontrol et', specific ? adapter.rules.meal : 'Menü seçeneklerini, talep süresini ve uçuş için onayını havayolundan kontrol et.', specific ? 'En geç 24 saat önce' : 'Seyahatten önce', 'meal');
+  if (trip.needs.assistance) add('assistance', 'İhtiyaçlar', 'Havalimanı yardımını talep et ve onayını kontrol et', specific && adapter.rules.assistance ? adapter.rules.assistance : 'İhtiyacını her uçuşu gerçekleştiren havayoluna ilet; talep süresini ve onayını kontrol et. Kendi hareket cihazın varsa batarya/kabul koşullarını da doğrula.', specific && adapter.rules.assistance ? adapter.rules.assistanceTiming : 'Seyahatten önce', 'assistance', true);
+  if (trip.needs.meal) add('meal', 'İhtiyaçlar', 'Özel yemek talebini kontrol et', specific && adapter.rules.meal ? adapter.rules.meal : 'Menü seçeneklerini, talep süresini ve uçuş için onayını havayolundan kontrol et.', specific && adapter.rules.meal ? adapter.rules.mealTiming : 'Seyahatten önce', 'meal');
   if (trip.needs.sports) add('sports', 'İhtiyaçlar', 'Spor ekipmanını ayrıca teyit et', 'Ekipmanın türü, ölçüsü, ambalajı, ücreti ve rezervasyon/onay ihtiyacını kontrol et. Standart ek bagaj alımı, özel ekipman kabulünü otomatik sağlamaz.', 'Seyahatten önce', 'sports');
-  add('checkin', 'Havalimanı', 'Check-in yap ve biniş kartını kaydet', specific ? adapter.rules.onlineCheckin : 'Online check-in açılış/kapanış saatini ve kullanılabilirliğini havayolundan kontrol et. Biniş kartını telefonuna veya kağıda kaydet.', specific ? '24 saat–90 dakika önce' : 'Havayolunun süresinde', 'checkin');
-  add('airport', 'Havalimanı', 'Havalimanına ulaşımını planla', specific ? `THY, terminalde ${trip.international ? adapter.rules.internationalArrivalHours : adapter.rules.domesticArrivalHours} saat önce bulunmanı öneriyor. Bu bir geliş önerisi; kontuar, bagaj teslim ve kapı son saatlerini ayrıca kalkış havalimanı için teyit et.` : 'Kontuar, bagaj teslim ve kapı kapanış saatini havayolundan öğren. Ulaşım, güvenlik ve belge kontrolü için zaman ayır.', 'Uçuş günü', 'checkin');
+  add('checkin', 'Havalimanı', 'Check-in yap ve biniş kartını kaydet', specific && adapter.rules.onlineCheckin ? adapter.rules.onlineCheckin : 'Online check-in açılış/kapanış saatini ve kullanılabilirliğini havayolundan kontrol et. Biniş kartını telefonuna veya kağıda kaydet.', specific && adapter.rules.onlineCheckin ? adapter.rules.checkinTiming : 'Havayolunun süresinde', 'checkin');
+  add('airport', 'Havalimanı', 'Havalimanına ulaşımını planla', specific && Number.isFinite(adapter.rules.domesticArrivalHours) && Number.isFinite(adapter.rules.internationalArrivalHours) ? `${adapter.shortName}, terminalde ${trip.international ? adapter.rules.internationalArrivalHours : adapter.rules.domesticArrivalHours} saat önce bulunmanı öneriyor. Bu bir geliş önerisi; kontuar, bagaj teslim ve kapı son saatlerini ayrıca kalkış havalimanı için teyit et.` : 'Kontuar, bagaj teslim ve kapı kapanış saatini havayolundan öğren. Ulaşım, güvenlik ve belge kontrolü için zaman ayır.', 'Uçuş günü', 'checkin');
   add('gate', 'Havalimanı', 'Kapıyı ve biniş saatini takip et', 'Biniş kartındaki saati ve havalimanı ekranlarını izle. Kapı değişikliklerini kontrol et; güncel uçuş bilgisini havayolundan takip et.', 'Uçuş günü', 'checkin');
-  return { trip, items, airlineName: adapter.name, specific, verifiedAt: specific ? adapter.verifiedAt : null };
+  return { trip, items, airlineName: adapter.name, providerShortName:adapter.shortName, scopeNote:adapter.scopeNote || '', specific, verifiedAt: specific ? adapter.verifiedAt : null };
 }
 
 // Eski onay yalnız aynı koşullar ve kural içeriği için geçerlidir.

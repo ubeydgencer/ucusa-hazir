@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "trip": {
+    "origin": "IST",
+    "destination": "LHR",
+    "via": null,
+    "hasConnection": false,
+    "routeType": "auto",
+    "international": true,
+    "date": "2026-11-10",
+    "time": "10:30",
+    "airline": "TK",
+    "cabin": "economy",
+    "fare": "EcoFly",
+    "mixedOperator": false,
+    "separateTickets": false,
+    "airportChange": false,
+    "throughBag": null,
+    "baggageType": "weight",
+    "allowance": 20,
+    "pieces": null,
+    "perPiece": null,
+    "plannedWeight": 18,
+    "plannedPieces": null,
+    "needs": {
+      "child": false,
+      "pet": false,
+      "assistance": true,
+      "meal": true,
+      "sports": false,
+      "powerbank": true
+    }
+  },
+  "completed": {
+    "ticket": "[{\"id\":\"ticket\",\"category\":\"Belgeler\",\"title\":\"Biletini ve uçuşu gerçekleştiren havayolunu kontrol et\",\"detail\":\"Tarih, havalimanı ve biletteki ad bilgilerini kontrol et. Ortak uçuşlarda “operated by / uçuşu gerçekleştiren” satırını esas al.\",\"timing\":\"Şimdi\",\"important\":false,\"source\":{\"title\":\"Check-in\",\"url\":\"https://www.turkishairlines.com/tr-tr/bilgi-edin/check-in/\",\"verifiedAt\":\"2026-10-10\"}},[\"IST\",\"LHR\",null,\"2026-11-10\",\"TK\",false,true]]",
+    "documents": "[{\"id\":\"documents\",\"category\":\"Belgeler\",\"title\":\"Giriş ve transit belgelerini doğrula\",\"detail\":\"Pasaportunu, varış ve varsa aktarma ülkesinin giriş/transit koşullarını resmi makamlardan kontrol et. Pasaport geçerliliği ve izinler ülkeye ve yolcuya göre değişir.\",\"timing\":\"Seyahatten önce\",\"important\":true,\"source\":{\"title\":\"Seyahat belgeleri\",\"url\":\"https://www.turkishairlines.com/en-int/any-questions/visa-and-travel-requirements/\",\"verifiedAt\":\"2026-10-10\"}},[\"IST\",\"LHR\",null,\"2026-11-10\",\"TK\",false,true]]",
+    "baggage-right": "[{\"id\":\"baggage-right\",\"category\":\"Bagaj\",\"title\":\"Girdiğin bagaj hakkını biletinle eşleştir\",\"detail\":\"20 kg toplam hak. Bu bilgi senin bilet girdin; havayolundan otomatik alınmadı. Aktarmalı yolculukta her yönün/etabın koşullarını teyit et.\",\"timing\":\"Şimdi\",\"important\":false,\"source\":{\"title\":\"Uçak altı bagaj\",\"url\":\"https://www.turkishairlines.com/tr-tr/bilgi-edin/ucak-alti-bagaj/\",\"verifiedAt\":\"2026-10-10\"}},[\"TK\",false,\"economy\",\"EcoFly\",\"IST\",\"LHR\",null,\"2026-11-10\",\"10:30\",\"weight\",20,null,null,18,null]]",
+    "weigh": "[{\"id\":\"weigh\",\"category\":\"Bagaj\",\"title\":\"Valizini tart ve ölç\",\"detail\":\"Standart valizin üç kenar toplamı en fazla 158 cm olmalı. Tek valiz 32 kg’ı geçemez; ücretsiz hakkın biletinde yazan sınıra bağlıdır.\",\"timing\":\"Valiz hazırlarken\",\"important\":false,\"source\":{\"title\":\"Uçak altı bagaj\",\"url\":\"https://www.turkishairlines.com/tr-tr/bilgi-edin/ucak-alti-bagaj/\",\"verifiedAt\":\"2026-10-10\"}},[\"TK\",false,\"economy\",\"EcoFly\",\"IST\",\"LHR\",null,\"2026-11-10\",\"10:30\",\"weight\",20,null,null,18,null]]",
+    "cabin": "[{\"id\":\"cabin\",\"category\":\"Bagaj\",\"title\":\"Kabin çantanı ve kişisel eşyanı kontrol et\",\"detail\":\"1 adet, en fazla 8 kg; 55 × 40 × 23 cm. 1 adet kişisel eşya: en fazla 4 kg; 40 × 30 × 15 cm.\",\"timing\":\"Valiz hazırlarken\",\"important\":false,\"source\":{\"title\":\"Kabin bagajı\",\"url\":\"https://www.turkishairlines.com/tr-us/bilgi-edin/kabin-bagaji/\",\"verifiedAt\":\"2026-10-10\"}},[\"TK\",false,\"economy\",\"EcoFly\",\"IST\",\"LHR\",null,\"2026-11-10\",\"10:30\",\"weight\",20,null,null,18,null]]",
+    "liquids": "[{\"id\":\"liquids\",\"category\":\"Bagaj\",\"title\":\"Sıvılarını ve kısıtlı eşyalarını kontrol et\",\"detail\":\"Kabin sıvıları, kesici eşyalar, bataryalar ve diğer kısıtlı eşyalar için resmi listeyi incele. Havalimanı güvenlik kurallarını da kontrol et.\",\"timing\":\"Valiz hazırlarken\",\"important\":false,\"source\":{\"title\":\"Bagaj kısıtlamaları\",\"url\":\"https://www.turkishairlines.com/tr-tr/bilgi-edin/kisitlamalar/\",\"verifiedAt\":\"2026-10-10\"}},[\"TK\",false,\"economy\",\"EcoFly\",\"IST\",\"LHR\",null,\"2026-11-10\",\"10:30\",\"weight\",20,null,null,18,null]]",
+    "powerbank": "[{\"id\":\"powerbank\",\"category\":\"Bagaj\",\"title\":\"Powerbank’ini taşıma koşullarına göre yerleştir\",\"detail\":\"Yalnız kabinde: kişi başı en fazla 2 adet; lityum iyon en fazla 100 Wh, lityum metal içeriği en fazla 2 g. Kısa devreye karşı koru; koltuk altında veya koltuk cebinde tut. Baş üstü dolabına koyma. Uçuş boyunca şarj etme veya cihaz şarj etmek için kullanma.\",\"timing\":\"Valiz hazırlarken\",\"important\":true,\"source\":{\"title\":\"Bagaj kısıtlamaları\",\"url\":\"https://www.turkishairlines.com/tr-tr/bilgi-edin/kisitlamalar/\",\"verifiedAt\":\"2026-10-10\"}},[\"TK\",false,\"economy\",\"EcoFly\",\"IST\",\"LHR\",null,\"2026-11-10\",\"10:30\",\"weight\",20,null,null,18,null]]",
+    "assistance": "[{\"id\":\"assistance\",\"category\":\"İhtiyaçlar\",\"title\":\"Havalimanı yardımını talep et ve onayını kontrol et\",\"detail\":\"Tekerlekli sandalye talebini en az 48 saat önce ilet ve rezervasyonda onaylandığını kontrol et. Kendi cihazın varsa batarya ve kabul koşullarını da doğrula.\",\"timing\":\"En az 48 saat önce\",\"important\":true,\"source\":{\"title\":\"Hasta ve engelli yolcular\",\"url\":\"https://www.turkishairlines.com/tr-tr/bilgi-edin/hasta-ve-engelli-yolcular/\",\"verifiedAt\":\"2026-10-10\"}},[\"TK\",false,\"IST\",\"LHR\",null,\"2026-11-10\",\"10:30\",{\"child\":false,\"pet\":false,\"assistance\":true,\"meal\":true,\"sports\":false,\"powerbank\":true}]]",
+    "meal": "[{\"id\":\"meal\",\"category\":\"İhtiyaçlar\",\"title\":\"Özel yemek talebini kontrol et\",\"detail\":\"Özel yemek talebini en geç 24 saat önce ilet ve uçuşuna işlendiğini kontrol et.\",\"timing\":\"En geç 24 saat önce\",\"important\":false,\"source\":{\"title\":\"Özel yemek servisi\",\"url\":\"https://www.turkishairlines.com/tr-tr/bilgi-edin/ozel-yemek-servisi/\",\"verifiedAt\":\"2026-10-10\"}},[\"TK\",false,\"IST\",\"LHR\",null,\"2026-11-10\",\"10:30\",{\"child\":false,\"pet\":false,\"assistance\":true,\"meal\":true,\"sports\":false,\"powerbank\":true}]]",
+    "checkin": "[{\"id\":\"checkin\",\"category\":\"Havalimanı\",\"title\":\"Check-in yap ve biniş kartını kaydet\",\"detail\":\"Kalkıştan 24 saat önce açılır, 90 dakika önce kapanır. Havalimanının online check-in hizmetini kontrol et.\",\"timing\":\"24 saat–90 dakika önce\",\"important\":false,\"source\":{\"title\":\"Check-in\",\"url\":\"https://www.turkishairlines.com/tr-tr/bilgi-edin/check-in/\",\"verifiedAt\":\"2026-10-10\"}},[\"IST\",\"LHR\",null,false,\"2026-11-10\",\"10:30\",\"TK\",false,true]]",
+    "airport": "[{\"id\":\"airport\",\"category\":\"Havalimanı\",\"title\":\"Havalimanına ulaşımını planla\",\"detail\":\"THY, terminalde 3 saat önce bulunmanı öneriyor. Bu bir geliş önerisi; kontuar, bagaj teslim ve kapı son saatlerini ayrıca kalkış havalimanı için teyit et.\",\"timing\":\"Uçuş günü\",\"important\":false,\"source\":{\"title\":\"Check-in\",\"url\":\"https://www.turkishairlines.com/tr-tr/bilgi-edin/check-in/\",\"verifiedAt\":\"2026-10-10\"}},[\"IST\",\"LHR\",null,false,\"2026-11-10\",\"10:30\",\"TK\",false,true]]",
+    "gate": "[{\"id\":\"gate\",\"category\":\"Havalimanı\",\"title\":\"Kapıyı ve biniş saatini takip et\",\"detail\":\"Biniş kartındaki saati ve havalimanı ekranlarını izle. Kapı değişikliklerini kontrol et; güncel uçuş bilgisini havayolundan takip et.\",\"timing\":\"Uçuş günü\",\"important\":false,\"source\":{\"title\":\"Check-in\",\"url\":\"https://www.turkishairlines.com/tr-tr/bilgi-edin/check-in/\",\"verifiedAt\":\"2026-10-10\"}},[\"IST\",\"LHR\",null,false,\"2026-11-10\",\"10:30\",\"TK\",false,true]]"
+  }
+}

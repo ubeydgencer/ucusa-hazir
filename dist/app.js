@@ -12,6 +12,8 @@ const futureDate = () => { const d = new Date(); d.setDate(d.getDate() + 7); ret
 let plan = null, completed = {}, filter = 'all', dirty = false, example = false, baseline = '', toastTimer, exampleBackup = null;
 let canStore = true;
 
+$('airline').innerHTML = Object.entries(airlines).map(([code, a]) => `<option value="${code}">${escape(a.name)}</option>`).join('');
+
 $('airports').innerHTML = Object.entries(airports).map(([code, a]) => `<option value="${code}">${escape(a.city)} — ${escape(a.name)}</option>`).join('');
 
 function toast(message) {
@@ -112,7 +114,7 @@ function render() {
   $('plan-details').textContent = [dateText, t.time ? `${t.time} · kalkış yerel saati` : '', t.international ? 'Dış hat' : 'Türkiye iç hat', t.via ? `${t.via} aktarmalı${t.airportChange ? ' · havalimanı değişimi' : ''}` : 'Direkt'].filter(Boolean).join(' · ');
   $('plan-baggage').textContent = t.baggageType === 'unknown' ? 'Bagaj hakkı: teyit gerekiyor' : t.baggageType === 'none' ? 'Kayıtlı bagaj hakkı yok' : t.baggageType === 'weight' ? `Kayıtlı bagaj: ${t.allowance} kg` : `Kayıtlı bagaj: ${t.pieces} × ${t.perPiece} kg`;
   $('plan-fare').textContent = `${t.cabin === 'business' ? 'Business' : 'Economy'} · ${t.fare}`;
-  $('source-note').textContent = plan.specific ? 'THY resmi kaynakları kontrol edildi: 10 Ekim 2026. Girdiğin bagaj hakkı bilet beyanındır.' : 'Genel hazırlık listesi. Havayoluna özel sayısal kurallar uygulanmadı; her taşıyıcının güncel koşullarını teyit et.';
+  $('source-note').textContent = plan.specific ? `${plan.providerShortName} resmi kaynak kontrolü: ${new Intl.DateTimeFormat('tr-TR',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(plan.verifiedAt+'T12:00:00Z'))}. Girdiğin bagaj hakkı bilet beyanındır. ${plan.scopeNote}` : 'Genel hazırlık listesi. Havayoluna özel sayısal kurallar uygulanmadı; her taşıyıcının güncel koşullarını teyit et.';
   const count = plan.items.filter(item => completed[item.id] === itemSignature(item, t)).length;
   const percent = Math.round(count / plan.items.length * 100);
   $('progress-number').textContent = `${percent}%`;
@@ -130,7 +132,7 @@ function render() {
     const doneCount = all.filter(item => completed[item.id]).length;
     return `<section class="check-group" aria-label="${escape(category)}"><div class="check-group-head"><h4>${escape(category)}</h4><span>${doneCount} / ${all.length} tamamlandı</span></div>${items.map(item => {
       const done = Boolean(completed[item.id]);
-      return `<div class="check-item ${done ? 'done' : ''}"><input type="checkbox" id="item-${item.id}" data-item="${item.id}" ${done ? 'checked' : ''} ${dirty ? 'disabled' : ''}><div class="check-body"><div class="check-title"><label for="item-${item.id}">${escape(item.title)}</label>${item.important ? '<span class="priority">Önce kontrol et</span>' : ''}</div><p>${escape(item.detail)}</p><div class="check-meta"><span>${escape(item.timing)}</span>${item.source ? `<a class="source-link" href="${escape(item.source.url)}" target="_blank" rel="noopener noreferrer">THY · ${escape(item.source.title)} ↗</a>` : '<span>Yolculuk kontrolü</span>'}</div></div></div>`;
+      return `<div class="check-item ${done ? 'done' : ''}"><input type="checkbox" id="item-${item.id}" data-item="${item.id}" ${done ? 'checked' : ''} ${dirty ? 'disabled' : ''}><div class="check-body"><div class="check-title"><label for="item-${item.id}">${escape(item.title)}</label>${item.important ? '<span class="priority">Önce kontrol et</span>' : ''}</div><p>${escape(item.detail)}</p><div class="check-meta"><span>${escape(item.timing)}</span>${item.source ? `<a class="source-link" href="${escape(item.source.url)}" target="_blank" rel="noopener noreferrer">${escape(plan.providerShortName)} · ${escape(item.source.title)} ↗</a>` : '<span>Yolculuk kontrolü</span>'}</div></div></div>`;
     }).join('')}</section>`;
   }).join('');
   $('list-empty').hidden = visible > 0;
