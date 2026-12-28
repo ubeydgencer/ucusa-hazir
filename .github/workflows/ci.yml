@@ -1,0 +1,28 @@
+name: quality
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Check application files
+        run: npm run check
+      - name: Run unit tests
+        run: npm test
+      - name: Run DOM integration test
+        run: |
+          qa_dir="$RUNNER_TEMP/ucusa-dom-qa"
+          npm install --prefix "$qa_dir" --no-audit --no-fund jsdom@31.3.0
+          node scripts/qa-app-dom.mjs "$qa_dir/node_modules/jsdom/lib/api.js"

@@ -39,14 +39,16 @@ npm run check
 npm test
 ```
 
-İsteğe bağlı DOM entegrasyon testi (Node.js 24; gerçek tarayıcı görsel kontrolünün yerine geçmez):
+[GitHub Actions](https://github.com/ubeydgencer/ucusa-hazir/actions/workflows/ci.yml) bu iki komutu ve DOM entegrasyon testini pull request’lerde ve `main` dalına gelen güncellemelerde çalıştırır.
+
+DOM entegrasyon testini yerelde Node.js 24 ile çalıştırmak için aşağıdaki komutları kullanın.
 
 ```sh
-npm install --prefix /tmp/ucusa-dom-qa --no-audit --no-fund jsdom@30.1.3
+npm install --prefix /tmp/ucusa-dom-qa --no-audit --no-fund jsdom@31.3.0
 node scripts/qa-app-dom.mjs /tmp/ucusa-dom-qa/node_modules/jsdom/lib/api.js
 ```
 
-Bu test sentetik v1 kaydıyla taşıma, iki liste arasında geçiş, taslak koruması, örneği düzenleyip geri dönme, seçili indirme/yazdırma ve silme/geri almayı uygulama olayları üzerinden sınar. jsdom yalnız bu isteğe bağlı QA ortamındadır; uygulama bağımlılıksız kalır.
+Bu test gerçek tarayıcıdaki görsel kontrolün yerine geçmez. Sentetik v1 kaydıyla taşıma, iki liste arasında geçiş, taslak koruması, örneği düzenleyip geri dönme, seçili indirme/yazdırma ve silme/geri almayı uygulama olayları üzerinden sınar. jsdom yalnız bu isteğe bağlı QA ortamındadır; uygulama bağımlılıksız kalır.
 
 `dist/` klasörü herhangi bir statik web sunucusunda çalışır. `.openai/hosting.json` mevcut Sites projesinin kimliğini taşır; fork'unuz için farklı bir Sites projesi oluşturuyorsanız eski kimliği kullanmayın.
 
